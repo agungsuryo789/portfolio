@@ -1,8 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap");
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --main-color: #286f6c;
@@ -17,59 +17,35 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  min-width: 0;
-  font-family: var(--font-sans);
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-size: 14px;
-  padding: 0px;
-  scroll-behavior: smooth !important;
-  letter-spacing: 1.2px;
-  /* Firefox scrollbar */
-  scrollbar-width: thin;
-  scrollbar-color: #888 #f1f1f1;
-}
+@layer base {
+  * {
+    min-width: 0;
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    font-style: normal;
+    padding: 0px;
+    scroll-behavior: smooth !important;
+    /* Firefox scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: #888 transparent;
+  }
 
-body {
-  background-color: #f1f1f1;
-}
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
 
-p,
-span {
-  padding: 0 5px;
-}
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-::-webkit-scrollbar {
-  width: 12px;
-}
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 6px;
+  }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 6px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
   }
 }
 
-@layer utilities {
-  .animate-blink {
-    animation: blink 1s step-start infinite;
-  }
-  .shadow-gradient {
-    box-shadow:
-      0 0 20px rgba(255, 0, 150, 0.5),
-      0 0 30px rgba(0, 204, 255, 0.5);
-  }
-}
+
