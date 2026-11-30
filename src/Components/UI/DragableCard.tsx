@@ -27,9 +27,11 @@ const DraggableCards = () => {
   ]);
 
   const draggedItem = useRef<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const handleDragStart = (index: number) => {
     draggedItem.current = index;
+    setActiveIndex(index);
   };
 
   const handleDragEnter = (index: number) => {
@@ -41,11 +43,13 @@ const DraggableCards = () => {
     updatedCards.splice(index, 0, movedCard);
 
     draggedItem.current = index;
+    setActiveIndex(index);
     setCards(updatedCards);
   };
 
   const handleDragEnd = () => {
     draggedItem.current = null;
+    setActiveIndex(null);
   };
 
   return (
@@ -63,7 +67,7 @@ const DraggableCards = () => {
             backgroundColor: "#f0f0f0",
             cursor: "grab",
             transition: "transform 0.2s ease, background-color 0.2s ease",
-            ...(draggedItem.current === index && {
+            ...(activeIndex === index && {
               backgroundColor: "#e0e0e0",
               transform: "scale(1.05)",
             }),
