@@ -1,12 +1,6 @@
-import React, { createContext, useEffect, ReactNode } from 'react';
+import React, { useEffect, ReactNode } from "react";
 
-interface ThemeContextProps {
-  toggleDarkMode: () => void;
-}
-
-export const ThemeContext = createContext<ThemeContextProps>({
-  toggleDarkMode: () => {},
-});
+import { ThemeContext } from "./theme-context";
 
 interface ThemeProviderProps {
   children: ReactNode;
@@ -14,15 +8,15 @@ interface ThemeProviderProps {
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    if (savedTheme === 'dark') {
-      document.documentElement.classList.add('dark');
+    const savedTheme = localStorage.getItem("theme") || "light";
+    if (savedTheme === "dark") {
+      document.documentElement.classList.add("dark");
     }
   }, []);
 
   const toggleDarkMode = () => {
-    const isDarkMode = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+    const isDarkMode = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
   };
 
   return (
