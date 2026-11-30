@@ -16,14 +16,14 @@ const Work = () => (
     <h2 className="mb-6 font-mono text-xs uppercase tracking-widest text-stone-400 dark:text-stone-500">
       Selected work
     </h2>
-    <BentoGrid className="md:auto-rows-[15rem]">
+    <BentoGrid className="md:auto-rows-60">
       {projects.map((project, index) => (
         <BentoGridItem
           key={project.slug}
           className={spans[index]}
           header={
             <Link
-              to={`/projects#${project.slug}`}
+              to={`/projects/${project.slug}`}
               className="block min-h-0 flex-1 overflow-hidden rounded-lg border border-stone-200 dark:border-stone-800"
             >
               <img
@@ -36,7 +36,7 @@ const Work = () => (
           }
           title={
             <Link
-              to={`/projects#${project.slug}`}
+              to={`/projects/${project.slug}`}
               className="hover:underline"
             >
               {project.title}

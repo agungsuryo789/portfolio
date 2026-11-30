@@ -5,6 +5,7 @@ import Home from "../Pages/Home";
 import Portfolio from "../Pages/Portfolio";
 import ErrorPage from "../Pages/ErrorPage";
 import BlogPage from "../Pages/Blog";
+import ProjectDetail from "../Pages/Portfolio/ProjectDetail";
 
 const router = createBrowserRouter([
   {
@@ -19,6 +20,10 @@ const router = createBrowserRouter([
       {
         path: "/projects",
         element: <Portfolio />,
+      },
+      {
+        path: "/projects/:slug",
+        element: <ProjectDetail />,
       },
       {
         path: "/blog",
