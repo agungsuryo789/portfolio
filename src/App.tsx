@@ -2,27 +2,18 @@ import { Outlet } from "react-router-dom";
 
 import Navbar from "./Components/Navbar";
 import { ThemeProvider } from "./Components/utils/ThemeContext";
+import Footer from "./Pages/Footer";
 
-import "./App.css";
-
-interface AppProps {
-  className?: string;
-}
-
-const App: React.FC<AppProps> = () => {
-  return (
-    <ThemeProvider>
-      <div className="flex flex-col bg-white dark:bg-slate-950 px-0 min-h-screen text-gray-900 dark:text-gray-300">
-        <div className="w-full">
-          <Navbar />
-        </div>
-
-        <div>
-          <Outlet />
-        </div>
-      </div>
-    </ThemeProvider>
-  );
-};
+const App = () => (
+  <ThemeProvider>
+    <div className="flex min-h-screen flex-col bg-stone-50 text-stone-800 dark:bg-stone-950 dark:text-stone-300">
+      <Navbar />
+      <main className="mx-auto w-full max-w-2xl flex-1 px-4">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  </ThemeProvider>
+);
 
 export default App;
